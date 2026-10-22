@@ -7,9 +7,11 @@ const app = express()
 
 app.use(express.json())
 app.use(cookieParser())
+app.set("trust proxy", 1)
+
 app.use(cors({
-    origin:"http://localhost:5173",
-    credentials:true
+    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    credentials: true
 }))
 
 
